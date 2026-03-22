@@ -13,7 +13,12 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
-app.use(cors({ origin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173' }));
+app.use(cors({
+  origin: [
+    'http://localhost:5173',
+    'https://appzoo-frontend.onrender.com'
+  ]
+}));
 
 app.post('/api/summarize', async (req, res) => {
   const result = validateInput(req.body);
